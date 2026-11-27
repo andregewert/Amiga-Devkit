@@ -668,7 +668,8 @@ def diskobject(kind, pic, default_tool=None, tooltypes=(), stack=0, extra=b''):
     drawer = kind in (WBDRAWER, WBDISK)
     gadget = struct.pack('>IhhhhHHHIIIiIHI',
                          0, 0, 0, w, h,
-                         0x0004,          # GFLG_GADGIMAGE, complement highlight
+                         0x0005,          # GFLG_GADGIMAGE | GFLG_GADGBACKFILL
+                                          # (see backfill() below)
                          0x0003,          # RELVERIFY | GADGIMMEDIATE
                          0x0001,          # BOOLGADGET
                          1, 0, 0, 0, 0, 0,
@@ -724,12 +725,32 @@ def write_icon(path, style, role, kind, **kw):
 WB_PEN = ((170, 170, 170), BLACK, WHITE, (102, 136, 187))
 
 
+def backfill(pic):
+    """ the pixels of colour 0 connected to the edge of a classic picture.
+        The icons are written with GFLG_GADGBACKFILL: icon.library (V44+)
+        makes a mask of this area, so it is transparent, and the selected
+        icon complements only the motif, not the area around it           """
+    out = set()
+    todo = [(x, y) for x in range(pic.w) for y in (0, pic.h - 1)] + \
+           [(x, y) for y in range(pic.h) for x in (0, pic.w - 1)]
+    while todo:
+        x, y = todo.pop()
+        if (x, y) in out or not (0 <= x < pic.w and 0 <= y < pic.h) or pic.p[y][x]:
+            continue
+        out.add((x, y))
+        todo += [(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)]
+    return out
+
+
 def classic_rgb(pic, selected):
+    """ the classic picture in the Workbench colours; the backfill area is
+        None (transparent)                                                 """
     c = RGB(pic.w, pic.h)
+    back = backfill(pic)
     for y in range(pic.h):
         for x in range(pic.w):
             v = pic.p[y][x]
-            c.p[y][x] = WB_PEN[v ^ 3 if selected else v]
+            c.p[y][x] = None if (x, y) in back else WB_PEN[v ^ 3 if selected else v]
     return c
 
 

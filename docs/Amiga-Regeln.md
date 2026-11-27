@@ -94,6 +94,9 @@ Für Programme mit ReAction-Oberfläche gilt zusätzlich `amiga-devkit/docs/ReAc
 
 ## Icons
 
+- Klassische Icons (4 Farben) schreibt `amigaicons.py` mit `GFLG_GADGBACKFILL`: Die Fläche in
+  Farbe 0, die den Rand berührt, ist ab icon.library V44 transparent. Das Motiv darum nicht mit
+  Farbe 0 umschließen, sonst bleibt der graue Kasten.
 - Die Dateien in `icons/` sind Beispiele zum Ansehen auf dem Amiga und werden mit
   `make icons` erzeugt, nie von Hand bearbeitet.
 - NewIcons: Bildbreite 42 und 14 Farben sind Absicht (Paletten- und Zeilenenden fallen auf
