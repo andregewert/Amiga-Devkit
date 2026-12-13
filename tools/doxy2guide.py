@@ -152,7 +152,8 @@ def plain(toks):
 # ------------------------------------------------------------------ blocks ---
 # Descriptions become blocks: ('para', toks), ('code', [raw lines]),
 # ('list', [blocks of each item]), ('params', [(name, blocks)]),
-# ('sect', kind, blocks) for @return, @note, @see ...
+# ('sect', kind, blocks) for @return, @note, @see ..., ('title', toks) for
+# the title of a @par, whose text follows as ordinary blocks
 
 BLOCK_TAGS = {'parameterlist', 'simplesect', 'programlisting', 'verbatim', 'itemizedlist',
               'orderedlist', 'table', 'heading', 'preformatted', 'xrefsect'}
@@ -205,6 +206,9 @@ def block(c, ctx):
                 names += ' (%s)' % direction.replace('inout', 'in/out')
             items.append((latin1(names), blocks(item.find('parameterdescription'), ctx)))
         return [('params', c.get('kind'), items)]
+    if c.tag == 'simplesect' and c.get('kind') == 'par':
+        toks = inline(c.find('title'), ctx, []) if c.find('title') is not None else []
+        return ([('title', toks)] if plain(toks) else []) + blocks(c, ctx)
     if c.tag == 'simplesect':
         return [('sect', c.get('kind'), blocks(c, ctx))]
     if c.tag == 'xrefsect':
@@ -250,6 +254,11 @@ def render(bl, indent):
             out.append('')
         if b[0] == 'para':
             out += wrap(b[1], indent)
+        elif b[0] == 'title':
+            lines = wrap(b[1], indent)
+            lines[0] = ' ' * indent + '@{b}' + lines[0][indent:]
+            lines[-1] += '@{ub}'
+            out += lines
         elif b[0] == 'code':
             out += [' ' * (indent + 2) + l if l else '' for l in b[1]]
         elif b[0] == 'list':
