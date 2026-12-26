@@ -17,6 +17,10 @@ Für Programme mit ReAction-Oberfläche gilt zusätzlich `amiga-devkit/docs/ReAc
 - `tools/distlib.py`: Bausteine für `tools/mkdist.py` (Kopieren, README nach ISO-8859-1,
   Icons des Archivs mit `Icons/<Stil>/`-Sätzen, `lha`). `copy_devkit()` legt das Devkit in die
   Quellen des Archivs, denn die müssen ohne Git bauen.
+- `src/natsort.c/.h`: natürliche Sortierung von Namen (`natural_compare()`, `natural_order()`):
+  Zahlen als Ganzes, Umlaute wie der Grundbuchstabe. Reines C ohne C-Bibliothek; das Projekt
+  übersetzt die Datei selbst mit. Für Listen, die der Anwender sieht, statt eigener Vergleiche
+  benutzen. Host-Test in `src/natsort_test.c`.
 - `make/charcheck.mk`: Ziel `charcheck` für die Dateien in `LATIN1`.
 - `claude/settings.json`: Vorlage für den Hook, der nach jedem Write/Edit `make charcheck`
   ausführt; gehört als `.claude/settings.json` ins Projekt.

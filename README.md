@@ -10,6 +10,7 @@ used as a git submodule by
 | `tools/amigaicons.py` | Workbench icons drawn in code: classic 4 colour, GlowIcons and NewIcons. Built-in motifs: `drawer`, `readme`, `license`, `install`, `tiles`; projects add their own with `register()`. |
 | `tools/catcomp.py` | locale.library catalogs: `.cd`/`.ct` (CatComp/FlexCat format) to `strings.h` and `.catalog` in the format of the OS 3.2 catalogs. |
 | `tools/distlib.py` | Building blocks for an Aminet archive: copying, README to ISO-8859-1, icons for every file plus complete `Icons/<Style>/` sets, packing with lha. |
+| `src/natsort.c/.h` | Natural order of names ("Part 2" before "Part 10", accents like the plain letters), portable C without the C library; projects compile it themselves. Host test in `src/natsort_test.c`. |
 | `make/charcheck.mk` | `make charcheck`: refuses UTF-8 in files that must be ISO-8859-1. |
 | `make/docs.mk`, `doxygen/Doxyfile.base` | HTML documentation from the code's Javadoc-style comments with Doxygen; the targets fail on any documentation warning. |
 | `tools/doxy2guide.py` | AmigaGuide reference in Autodoc layout from Doxygen's XML of the same comments (`DOXYGEN_GUIDE` in `make/docs.mk`). |
