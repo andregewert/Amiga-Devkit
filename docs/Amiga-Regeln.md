@@ -10,9 +10,9 @@ Für Programme mit ReAction-Oberfläche gilt zusätzlich `amiga-devkit/docs/ReAc
 - Submodule im Projektverzeichnis `amiga-devkit/`, auf ein Tag gepinnt. Nicht im Submodule
   ändern; Änderungen gehören ins Repository `~/Dokumente/amiga-devkit`, dort committen und
   taggen, dann im Projekt `git -C amiga-devkit checkout <tag>` und `git add amiga-devkit`.
-- `tools/amigaicons.py`: Workbench-Icons (klassisch, GlowIcons, NewIcons). Eingebaute Motive:
+- `tools/amigaicons.py`: Workbench-Icons (klassisch, Modern Icons, NewIcons). Eingebaute Motive:
   `drawer`, `readme`, `license`, `install`, `tiles`. Eigene Motive meldet das Projekt mit
-  `register(role, classic, glow, newicon)` an (`tools/mkicons.py` bzw. `tools/icons.py`).
+  `register(role, classic, modern, newicon)` an (`tools/mkicons.py` bzw. `tools/icons.py`).
 - `tools/catcomp.py`: Kataloge (`.cd`/`.ct` → `strings.h` und `.catalog`).
 - `tools/distlib.py`: Bausteine für `tools/mkdist.py` (Kopieren, README nach ISO-8859-1,
   Icons des Archivs mit `Icons/<Stil>/`-Sätzen, `lha`). `copy_devkit()` legt das Devkit in die
@@ -98,6 +98,14 @@ Für Programme mit ReAction-Oberfläche gilt zusätzlich `amiga-devkit/docs/ReAc
 
 ## Icons
 
+- Namen der Stile: Unsere selbst gezeichneten Farbicons heißen **„Modern Icons“**, als Ordner, Stil
+  und Skript `ModernIcons` (`Icons/ModernIcons`, `UseModernIcons`). „GlowIcons“ ist der Name eines
+  fremden Stils, den sie nicht treffen: nicht in Installern, Archiven oder READMEs für sie benutzen,
+  sondern nur, wenn das Dateiformat gemeint ist (Farbicons ab OS 3.5, IFF `FORM ICON`).
+- Icons von Martin „Mason“ Merz (gelieferte Dateien, nicht selbst gezeichnet) heißen
+  **„Masonicons“**. Seinen Namen und <http://masonicons.info/> nennen; sie stehen nicht unter der MIT-Lizenz.
+- Beim Wechsel auf Devkit v1.8 (vorher hieß der Stil `GlowIcons`): Installer, Texte und eigene
+  Verweise auf `Icons/GlowIcons` anpassen, `icons/GlowIcons` entfernen und `make icons` ausführen.
 - Klassische Icons (4 Farben) schreibt `amigaicons.py` mit `GFLG_GADGBACKFILL`: Die Fläche in
   Farbe 0, die den Rand berührt, ist ab icon.library V44 transparent. Das Motiv darum nicht mit
   Farbe 0 umschließen, sonst bleibt der graue Kasten.

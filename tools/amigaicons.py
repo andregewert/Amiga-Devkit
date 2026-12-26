@@ -4,13 +4,15 @@
 # Copyright (c) 2026 André Gewert <agewert@ubergeek.de>, MIT License
 #
 # Three icon styles, all drawn here (no picture files needed):
-#   Classic    4 colour planar image (Workbench 2.x/3.x palette)
-#   GlowIcons  OS 3.5+ colour icon: IFF FORM ICON appended to the DiskObject,
-#              selected image with the typical orange glow
-#   NewIcons   colour image encoded in IM1=/IM2= tool types, drawn in the
-#              style of the NewIcons package: isometric objects, staircase
-#              edges, its 16 colour palette, objects on a platform
-# Glow and NewIcons icons keep the classic picture as planar fallback image.
+#   Classic      4 colour planar image (Workbench 2.x/3.x palette)
+#   ModernIcons  "Modern Icons", our own style: soft gradients, selected image
+#                with an orange glow. The file format is that of the colour
+#                icons since OS 3.5 (IFF FORM ICON appended to the DiskObject),
+#                also called GlowIcons. The style is not: do not call it so
+#   NewIcons     colour image encoded in IM1=/IM2= tool types, drawn in the
+#                style of the NewIcons package: isometric objects, staircase
+#                edges, its 16 colour palette, objects on a platform
+# Modern Icons and NewIcons keep the classic picture as planar fallback image.
 #
 # Built-in motifs (roles): drawer, readme, license, install, tiles (script).
 # A project adds its own with register() and uses write_icon() to give the
@@ -21,7 +23,7 @@ import os, struct, zlib
 
 WBDISK, WBDRAWER, WBTOOL, WBPROJECT = 1, 2, 3, 4
 NO_POS = 0x80000000
-STYLES = ('Classic', 'GlowIcons', 'NewIcons')
+STYLES = ('Classic', 'ModernIcons', 'NewIcons')
 
 
 # ------------------------------------------------------ classic pictures ---
@@ -196,7 +198,7 @@ def inside(pts, x, y):
 # ------------------------------------------------------------- styles ---
 
 class Style:
-    """ GlowIcons: soft gradients, outlines in a dark shade of the colour """
+    """ Modern Icons: soft gradients, outlines in a dark shade of the colour """
     glow = True
 
     def ramp(self, light, dark):
@@ -279,12 +281,12 @@ def m_tiles(s, c):
 MOTIFS = {'drawer': m_drawer, 'readme': m_page, 'license': lambda s, c: m_page(s, c, True),
           'install': m_install, 'tiles': m_tiles}
 
-W, H = 42, 38          # motif size of the GlowIcons
+W, H = 42, 38          # motif size of the Modern Icons
 GLOW_MARGIN = 3
 
 
 def draw(role, selected):
-    """ the GlowIcons picture of a role """
+    """ the Modern Icons picture of a role """
     s = Style()
     c = RGB(W, H)
     if role == 'drawer':
@@ -552,10 +554,10 @@ NI_MOTIFS = {'drawer': n_drawer, 'readme': n_readme, 'license': n_license,
              'install': n_install, 'tiles': n_tiles}
 
 
-def register(role, classic, glow, newicon):
-    """ adds the motif of a project: classic() returns a Canvas, glow(s, c)
-        draws the GlowIcons picture, newicon(c, sel) the NewIcons one     """
-    CLASSIC[role], MOTIFS[role], NI_MOTIFS[role] = classic, glow, newicon
+def register(role, classic, modern, newicon):
+    """ adds the motif of a project: classic() returns a Canvas, modern(s, c)
+        draws the Modern Icons picture, newicon(c, sel) the NewIcons one  """
+    CLASSIC[role], MOTIFS[role], NI_MOTIFS[role] = classic, modern, newicon
 
 
 def ni_draw(role, selected):
@@ -566,7 +568,7 @@ def ni_draw(role, selected):
     return c
 
 
-# ------------------------------------------------------ GlowIcons (IFF) ---
+# ------------------------------------- colour icons since OS 3.5 (IFF) ---
 
 class Bits:
     def __init__(self):
@@ -704,7 +706,7 @@ def diskobject(kind, pic, default_tool=None, tooltypes=(), stack=0, extra=b''):
 
 def make_icon(style, role, kind, default_tool=None, tooltypes=(), stack=0):
     pic = CLASSIC[role]()
-    if style == 'GlowIcons':
+    if style == 'ModernIcons':
         extra = glow_form(draw(role, False), draw(role, True))
         return diskobject(kind, pic, default_tool, tooltypes, stack, extra)
     if style == 'NewIcons':
@@ -768,7 +770,7 @@ def preview(path, roles=None, scale=3):
             for sel in (0, 1):
                 if style == 'Classic':
                     img = classic_rgb(CLASSIC[role](), sel)
-                elif style == 'GlowIcons':
+                elif style == 'ModernIcons':
                     img = draw(role, sel)
                 else:
                     img = ni_draw(role, sel)
