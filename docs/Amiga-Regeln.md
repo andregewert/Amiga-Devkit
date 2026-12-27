@@ -104,6 +104,10 @@ Für Programme mit ReAction-Oberfläche gilt zusätzlich `amiga-devkit/docs/ReAc
   sondern nur, wenn das Dateiformat gemeint ist (Farbicons ab OS 3.5, IFF `FORM ICON`).
 - Icons von Martin „Mason“ Merz (gelieferte Dateien, nicht selbst gezeichnet) heißen
   **„Masonicons“**. Seinen Namen und <http://masonicons.info/> nennen; sie stehen nicht unter der MIT-Lizenz.
+- Neben den Dateien eines Archivs liegen die **Modern Icons**, denn sie enthalten das klassische Bild
+  für eine Workbench ohne farbige Piktogramme. Hat das Projekt eigene Masonicons in
+  `icons/Masonicons/` (aufgebaut wie die erzeugten Sätze), nimmt `package_icons()` von selbst diese und
+  legt sie als weiteren Satz mit `UseMasonicons` ins Archiv. Der Installer wählt denselben Stil vor.
 - Beim Wechsel auf Devkit v1.8 (vorher hieß der Stil `GlowIcons`): Installer, Texte und eigene
   Verweise auf `Icons/GlowIcons` anpassen, `icons/GlowIcons` entfernen und `make icons` ausführen.
 - Klassische Icons (4 Farben) schreibt `amigaicons.py` mit `GFLG_GADGBACKFILL`: Die Fläche in

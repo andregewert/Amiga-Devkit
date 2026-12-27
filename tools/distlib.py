@@ -13,6 +13,9 @@ import os, shutil, subprocess
 from amigaicons import STYLES, WBDRAWER, WBPROJECT, write_icon
 
 DEVKIT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DEFAULT_STYLE = 'ModernIcons'   # next to the files, unless there are Masonicons
+MASON = 'Masonicons'            # icons by Martin "Mason" Merz, finished files
+MASON_DIR = os.path.join(os.path.dirname(DEVKIT), 'icons', MASON)   # in the project
 
 
 def copy(src, dst):
@@ -44,31 +47,53 @@ def latin1_copy(src, dst):
         f.write(text)
 
 
-def package_icons(pkg, name, icons, drawer_icon=None):
-    """ classic icons next to the files, every style also in Icons/<Style>/
-        together with a script Icons/Use<Style> that copies that set over.
+def package_icons(pkg, name, icons, drawer_icon=None, mason=MASON_DIR):
+    """ a complete set of every style in Icons/<Style>/ together with a script
+        Icons/Use<Style> that copies that set over, and icons next to the
+        files: Modern Icons, which keep the classic picture for a Workbench
+        without colour icons.
+        If the project has icons by Mason in the directory mason, laid out like
+        the generated sets, they are one more set and those next to the files;
+        what is missing there stays a Modern Icon. AUTHOR in this set names
+        the artist and is only in Icons/Masonicons/. The script gets the icon
+        UseMasonicons.info beside that directory, if there is one.
         icons: (path in pkg, role, kind, write_icon keywords).
         drawer_icon: name of the package drawer's icon in Icons/<Style>/,
         needed if a file in pkg is called like the package (Kickdown).  """
     drawer_icon = drawer_icon or name
-    write_icon(pkg, 'Classic', 'drawer', WBDRAWER)
-    for path, role, kind, kw in icons:
-        write_icon(os.path.join(pkg, path), 'Classic', role, kind, **kw)
-    for style in STYLES:
+    target = '' if drawer_icon == name else name + '.info'
+    styles = list(STYLES)
+    if os.path.isdir(mason):
+        styles.append(MASON)
+    for style in styles:
         sets = os.path.join(pkg, 'Icons', style)
-        write_icon(os.path.join(sets, drawer_icon), style, 'drawer', WBDRAWER)
-        for path, role, kind, kw in icons:
-            write_icon(os.path.join(sets, path), style, role, kind, **kw)
-        target = '' if drawer_icon == name else name + '.info'
+        omit = drawer_icon + '.info'
+        if style == MASON:
+            copytree(mason, sets)
+            omit += '|AUTHOR|AUTHOR.info'
+        else:
+            write_icon(os.path.join(sets, drawer_icon), style, 'drawer', WBDRAWER)
+            for path, role, kind, kw in icons:
+                write_icon(os.path.join(sets, path), style, role, kind, **kw)
         script = os.path.join(pkg, 'Icons', 'Use' + style)
         with open(script, 'w', encoding='latin-1', newline='\n') as f:
             f.write('; gives the files of %s the %s icons\n'
                     '; (double click, IconX runs it in this drawer)\n'
-                    'Copy %s/~(%s.info) / ALL CLONE QUIET\n'
+                    'Copy %s/~(%s) / ALL CLONE QUIET\n'
                     'Copy %s/%s.info //%s CLONE QUIET\n'
                     'Echo "%s icons copied. Close and reopen the drawers to see them."\n'
-                    % (name, style, style, drawer_icon, style, drawer_icon, target, style))
-        write_icon(script, style, 'tiles', WBPROJECT, default_tool='C:IconX')
+                    % (name, style, style, omit, style, drawer_icon, target, style))
+        write_icon(script, DEFAULT_STYLE if style == MASON else style, 'tiles', WBPROJECT,
+                   default_tool='C:IconX')
+        own = os.path.join(os.path.dirname(mason), 'Use' + MASON + '.info')
+        if style == MASON and os.path.exists(own):
+            copy(own, script + '.info')
+    # the same as these scripts do
+    for style in [DEFAULT_STYLE] + styles[len(STYLES):]:
+        sets = os.path.join(pkg, 'Icons', style)
+        copytree(sets, pkg, ignore=(drawer_icon + '.info', 'AUTHOR', 'AUTHOR.info'))
+        if os.path.exists(os.path.join(sets, drawer_icon + '.info')):
+            copy(os.path.join(sets, drawer_icon + '.info'), pkg + '.info')
 
 
 def pack(dist, name):
