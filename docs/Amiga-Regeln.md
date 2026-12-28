@@ -17,6 +17,9 @@ Für Programme mit ReAction-Oberfläche gilt zusätzlich `amiga-devkit/docs/ReAc
 - `tools/distlib.py`: Bausteine für `tools/mkdist.py` (Kopieren, README nach ISO-8859-1,
   Icons des Archivs mit `Icons/<Stil>/`-Sätzen, `lha`). `copy_devkit()` legt das Devkit in die
   Quellen des Archivs, denn die müssen ohne Git bauen.
+- `tools/mkguide.py`: macht aus Markdown (UTF-8) ein Handbuch als AmigaGuide, wahlweise zweisprachig
+  (englisch und deutsch, gleiche Struktur). Was es versteht, steht in seinem Kopf. Die Referenz aus
+  Doxygen-Kommentaren macht dagegen `doxy2guide.py` (`DOXYGEN_GUIDE`).
 - `src/natsort.c/.h`: natürliche Sortierung von Namen (`natural_compare()`, `natural_order()`):
   Zahlen als Ganzes, Umlaute wie der Grundbuchstabe. Reines C ohne C-Bibliothek; das Projekt
   übersetzt die Datei selbst mit. Für Listen, die der Anwender sieht, statt eigener Vergleiche
