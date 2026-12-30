@@ -28,7 +28,8 @@ def copytree(src, dst, ignore=()):
 
 
 def copy_devkit(dst):
-    """ the devkit itself, for source archives that must build without git """
+    """ the devkit itself, for a project that puts its sources into the
+        archive (not required, see docs/Amiga-Regeln.md) """
     copytree(DEVKIT, dst, ignore=('.git', '__pycache__'))
 
 

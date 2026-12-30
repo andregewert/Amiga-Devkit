@@ -16,7 +16,7 @@ Für Programme mit ReAction-Oberfläche gilt zusätzlich `amiga-devkit/docs/ReAc
 - `tools/catcomp.py`: Kataloge (`.cd`/`.ct` → `strings.h` und `.catalog`).
 - `tools/distlib.py`: Bausteine für `tools/mkdist.py` (Kopieren, README nach ISO-8859-1,
   Icons des Archivs mit `Icons/<Stil>/`-Sätzen, `lha`). `copy_devkit()` legt das Devkit in die
-  Quellen des Archivs, denn die müssen ohne Git bauen.
+  Quellen, falls ein Projekt sie doch ins Archiv nimmt (siehe unten).
 - `tools/mkguide.py`: macht aus Markdown (UTF-8) ein Handbuch als AmigaGuide, wahlweise zweisprachig
   (englisch und deutsch, gleiche Struktur). Was es versteht, steht in seinem Kopf. Die Referenz aus
   Doxygen-Kommentaren macht dagegen `doxy2guide.py` (`DOXYGEN_GUIDE`).
@@ -94,8 +94,14 @@ Für Programme mit ReAction-Oberfläche gilt zusätzlich `amiga-devkit/docs/ReAc
   (`Versionsgeschichte`) unter der kommenden Version eintragen; `Version:` wird mit dem
   Release angepasst. Kein `Replaces:`, solange Archivname und Aminet-Verzeichnis gleich
   bleiben.
-- `make dist` baut `dist/<Name>.lha` mit `tools/mkdist.py`. Die Quellen im Archiv müssen ohne
-  Git bauen (Submodule-Inhalte und Versionen mitkopieren).
+- `make dist` baut `dist/<Name>.lha` mit `tools/mkdist.py`.
+- **Keine Quellen im Archiv:** Weder die eigenen noch die der Abhängigkeiten müssen beiliegen
+  oder ohne Git bauen. Die Aminet-Readme verweist stattdessen auf das GitHub-Repository, das Tag
+  des Releases und `git clone --recursive` (GitHubs „Source code (zip)“ enthält keine Submodule).
+  Im Paket einer Klasse oder Bibliothek liegen Header und Referenz für Entwickler weiterhin bei.
+- **Lizenzen bleiben im Archiv:** die eigene `LICENSE` und die Texte aller Komponenten, die in den
+  ausgelieferten Programmen stecken (z. B. `Licenses/<Name>.license`). Verlangt eine Lizenz, die
+  Quellen mitzuliefern oder anzubieten (GPL, LGPL), gilt das weiterhin.
 - Neue Funktionen in `README.md` **und** `README.de.md` knapp für Anwender dokumentieren
   (Stichpunkt, Tooltype-Tabelle); Einzelheiten in Code-Kommentar oder `TECHNICAL.md`.
 
