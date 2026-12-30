@@ -271,8 +271,8 @@ muss einen Rückfall haben oder gekennzeichnet sein.
   (Klassen von der OS-3.2-CD oder, nur lesend, aus dem Festplatten-Image des Anwenders). Das
   Ergebnis kommt in den Code-Kommentar, und wenn es mehrere Module betrifft, in
   `TECHNICAL.md`.
-- **Ungetestete Annahmen** über ReAction-Klassen im Bericht und in der Commit-Nachricht
-  kennzeichnen.
+- **Ungetestete Annahmen** über ReAction-Klassen im Bericht kennzeichnen, nicht in der
+  Commit-Nachricht: Sie enthält keine Aussagen zu gemachten oder fehlenden Tests.
 - **GUI-Tests macht der Anwender** im Emulator. Den Emulator nie selbst mit der Konfiguration
   oder dem Festplatten-Image des Anwenders starten. Screenshots des Anwenders auswerten.
 - **Logik vom GUI trennen:** Textverarbeitung, Konverter, Einstellungen und Formatierung als

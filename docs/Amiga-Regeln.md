@@ -74,7 +74,8 @@ Für Programme mit ReAction-Oberfläche gilt zusätzlich `amiga-devkit/docs/ReAc
 - Vor einem Commit: `make` (enthält `charcheck`) und `make check`.
 - GUI-Tests auf dem Amiga (Amiberry) macht der Benutzer selbst. Amiberry nicht mit seiner
   Konfiguration oder seinem Festplatten-Image starten. Ungetestete Annahmen über
-  ReAction-Klassen im Commit/Bericht kennzeichnen.
+  ReAction-Klassen im Bericht kennzeichnen. Commit-Nachrichten enthalten keine Aussagen zu
+  gemachten oder fehlenden Tests.
 - Fehlt ein Feature auf dem Amiga, das auf dem Host funktioniert, zuerst prüfen, welche Version
   geladen ist (`Version <datei> FULL`): Eine installierte oder residente alte Bibliothek/Klasse
   überdeckt den frischen Build. Alte Kopien entfernen bzw. mit `Avail FLUSH` aus dem Speicher
