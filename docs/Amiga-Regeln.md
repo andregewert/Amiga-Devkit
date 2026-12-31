@@ -24,6 +24,11 @@ Für Programme mit ReAction-Oberfläche gilt zusätzlich `amiga-devkit/docs/ReAc
   Zahlen als Ganzes, Umlaute wie der Grundbuchstabe. Reines C ohne C-Bibliothek; das Projekt
   übersetzt die Datei selbst mit. Für Listen, die der Anwender sieht, statt eigener Vergleiche
   benutzen. Host-Test in `src/natsort_test.c`.
+- `src/tooltypes.c/.h` (reines C, Host-Test in `src/tooltypes_test.c`) und `src/icontypes.c/.h`
+  (Amiga): Tooltypes in Icons schreiben, statt eigener Funktionen. `icontypes_merge()` speichert
+  die Einstellungen eines Programms und lässt fremde Zeilen und die Bilddaten von NewIcons in Ruhe,
+  `icontypes_open()` und `icontypes_write()` sind für einen Editor aller Zeilen. Zum Lesen einzelner
+  Werte genügt `FindToolType()`.
 - `make/charcheck.mk`: Ziel `charcheck` für die Dateien in `LATIN1`.
 - `claude/settings.json`: Vorlage für den Hook, der nach jedem Write/Edit `make charcheck`
   ausführt; gehört als `.claude/settings.json` ins Projekt.

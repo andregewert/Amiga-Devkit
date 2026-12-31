@@ -11,6 +11,8 @@ used as a git submodule by
 | `tools/catcomp.py` | locale.library catalogs: `.cd`/`.ct` (CatComp/FlexCat format) to `strings.h` and `.catalog` in the format of the OS 3.2 catalogs. |
 | `tools/distlib.py` | Building blocks for an Aminet archive: copying, README to ISO-8859-1, icons for every file (Modern Icons, or the project's own Masonicons in `icons/Masonicons/`) plus complete `Icons/<Style>/` sets, packing with lha. |
 | `src/natsort.c/.h` | Natural order of names ("Part 2" before "Part 10", accents like the plain letters), portable C without the C library; projects compile it themselves. Host test in `src/natsort_test.c`. |
+| `src/tooltypes.c/.h` | Tooltypes of an icon, portable: save the settings of a program without touching other lines, or edit all lines; keeps the pictures of NewIcons. Host test in `src/tooltypes_test.c`. |
+| `src/icontypes.c/.h` | Writes them into the icon (AmigaOS). |
 | `make/charcheck.mk` | `make charcheck`: refuses UTF-8 in files that must be ISO-8859-1. |
 | `make/docs.mk`, `doxygen/Doxyfile.base` | HTML documentation from the code's Javadoc-style comments with Doxygen; the targets fail on any documentation warning. |
 | `tools/doxy2guide.py` | AmigaGuide reference in Autodoc layout from Doxygen's XML of the same comments (`DOXYGEN_GUIDE` in `make/docs.mk`). |

@@ -124,7 +124,8 @@ muss einen Rückfall haben oder gekennzeichnet sein.
 - **Tooltypes des Programm-Icons** (`PROGDIR:<Programm>`), auch beim Start aus der Shell.
   Shell-Argumente und Tooltypes eines Projekt-Icons gehen vor.
 - Beim Schreiben bleiben fremde Tooltypes und der NewIcons-Block (`*** DON'T EDIT …`) an
-  ihrer Stelle. Neue Einträge kommen vor den NewIcons-Block.
+  ihrer Stelle. Neue Einträge kommen vor den NewIcons-Block. Das erledigt `icontypes_merge()` aus
+  `src/icontypes.c` des Devkits.
 - Ein Wert, der zum Standard wird, bleibt als deaktivierter Eintrag `(KEY=Wert)` stehen. So zeigt
   das Icon weiter, was es einzustellen gibt.
 - Schalter heißen so, dass der Standard ohne Eintrag gilt (`NOSPLASH`, `NOSYNC`,
